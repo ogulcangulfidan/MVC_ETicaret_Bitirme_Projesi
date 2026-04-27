@@ -1,0 +1,14 @@
+﻿@page
+
+<div class="text-center">
+    <p>Teşekkrler</p>
+    <p>Sipariş Numaranız:#@OrderId</p>
+    <p>Mümkün olan en kısa zamanda ulaştırılacaktır.</p>
+    <a class="text-decoration-none" asp-controller="Home" asp-action="Index">Anasayfaya Dön</a>
+</div>
+
+@functions{
+    [BindProperty(SupportsGet =true)]
+
+    public string? OrderId { get; set; }
+}

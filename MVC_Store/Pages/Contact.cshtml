@@ -1,0 +1,109 @@
+﻿@* @page "/GetInTouch" *@
+
+@* <div class="text-center my-5">
+    <div class="display-6">Contact</div>
+    <br />
+    <div class="lead">
+        <p>
+            <i class="fa-solid fa-phone"></i><span class="mx-2">+90 533 462 16 22</span>
+        </p>
+        <p>
+            <i class="fa-solid fa-address-book"></i><span  class="mx-2">İstanbul/Beyoğlu</span>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-envelope"></i><span class="mx-2">ogulcan.gulfidan@gmail.com</span>
+        </p>
+        
+    </div>
+</div>
+ *@
+
+@page "/GetInTouch"
+@model ContactModel
+@if (TempData["SucessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SucessMessage"]</div>
+}
+<section class="contact-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">Bizimle İletişime Geçin</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Sorularınız, önerileriniz veya iş birliği talepleriniz için aşağıdaki kanallardan bize ulaşabilir ya da formu doldurabilirsiniz.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                    <div class="icon-box mb-3 mx-auto bg-primary bg-opacity-10 rounded-circle" style="width: 60px; height: 60px; line-height: 60px;">
+                        <i class="fa-solid fa-phone text-primary fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Telefon</h5>
+                    <p class="text-muted">+90 533 462 16 22</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                    <div class="icon-box mb-3 mx-auto bg-success bg-opacity-10 rounded-circle" style="width: 60px; height: 60px; line-height: 60px;">
+                        <i class="fa-solid fa-location-dot text-success fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Adres</h5>
+                    <p class="text-muted">İstanbul / Beyoğlu</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                    <div class="icon-box mb-3 mx-auto bg-warning bg-opacity-10 rounded-circle" style="width: 60px; height: 60px; line-height: 60px;">
+                        <i class="fa-solid fa-envelope text-warning fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">E-posta</h5>
+                    <p class="text-muted">ogulcan.gulfidan@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="col-12 mt-5">
+                <div class="card border-0 shadow-lg overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-6 d-none d-md-block bg-dark text-white p-5 d-flex flex-column justify-content-center">
+                            <h3 class="mb-4">Hızlı Mesaj Gönder</h3>
+                            <p class="opacity-75">Ekibimiz genellikle 24 saat içinde dönüş yapmaktadır.</p>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-2"><i class="fa-solid fa-check-circle me-2 text-success"></i> Güvenli Altyapı</li>
+                                <li class="mb-2"><i class="fa-solid fa-check-circle me-2 text-success"></i> 7/24 Destek Talebi</li>
+                                <li class="mb-2"><i class="fa-solid fa-check-circle me-2 text-success"></i> Müşteri Odaklı Çözüm</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 p-5 bg-white">
+                            <form method="post">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Adınız Soyadınız</label>
+                                    <input type="text" class="form-control border-0 bg-light p-3" asp-for="ContactData.Name" placeholder="Örn: Oğulcan Gülfidan">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">E-posta Adresiniz</label>
+                                    <input type="email" class="form-control border-0 bg-light p-3" asp-for="ContactData.Email" placeholder="email@adresiniz.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Konu</label>
+                                    <input type="text" class="form-control border-0 bg-light p-3" asp-for="ContactData.Subject" placeholder="Ör Yeni Sezon Ürünleri">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Mesajınız</label>
+                                    <textarea class="form-control border-0 bg-light p-3" rows="4" asp-for="ContactData.Message" placeholder="Size nasıl yardımcı olabiliriz?"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold shadow-sm">
+                                    Gönder <i class="fa-solid fa-paper-plane ms-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

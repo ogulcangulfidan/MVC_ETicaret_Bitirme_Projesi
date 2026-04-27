@@ -1,0 +1,8 @@
+﻿@model List<Product>
+
+@foreach (Product product in Model)
+{
+    <a href="/Product/Details/@product.ProductId" class="text-decoration-none text-dark fw-bold mx-1" style="font-size: 0.85rem;">
+        @product.Name
+    </a>
+}

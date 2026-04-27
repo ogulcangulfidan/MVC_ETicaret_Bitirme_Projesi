@@ -1,0 +1,23 @@
+﻿
+@model Category
+
+<div class="container">
+    <div class="display-6 my-3">Kategori Güncelle</div>
+    <hr />
+    <form asp-action="Update" method="post">
+
+        <input type="hidden" asp-for="CategoryId" />
+        <div class="form-group my-3">
+            <label asp-for="Name"></label>
+            <input type="text" class="form-control" asp-for="Name" />
+        </div>
+
+        <div class="my-3">
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+        </div>
+    </form>
+
+    <div class="my-3">
+        <a asp-action="Index" class="btn btn-warning">Geri Dön</a>
+    </div>
+</div>

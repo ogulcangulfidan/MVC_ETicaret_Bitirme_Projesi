@@ -1,0 +1,37 @@
+﻿<nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarColor01">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link"  asp-controller="DashBoard" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Product" asp-action="Index">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Category" asp-action="Index">Category</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Comment" asp-action="Index">Yorumlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Order" asp-action="Index">Siparişler</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Role" asp-action="Index">Roller</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="User" asp-action="Index">Kullanıcılar</a>
+                </li>
+               
+            </ul>
+           <ul class="navbar-nav mb-2 mb-lg-0">
+               <li class="nav-item"><a class="nav-link text-decoration-none text-secondary" asp-area="" asp-controller="Home" asp-action="Index">Çıkış Yap</a></li>
+           </ul>
+        </div>
+    </div>
+</nav>

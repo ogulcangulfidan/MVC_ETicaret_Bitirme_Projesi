@@ -1,0 +1,44 @@
+﻿@using Entites.DTO
+@model ProductDtoForInsertion
+
+
+<div class="container">
+    <div class="display-6 my-3">Ürün Ekle</div>
+    <hr />
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="form-group my-3">
+            <label asp-for="Name"></label>
+            <input type="text" class="form-control" asp-for="Name" />
+        </div>
+
+        <div class="form-group my-3">
+            <label>Fiyat</label>
+            <input type="text" class="form-control" asp-for="Price" />
+        </div>
+
+        <div class="form-group my-3">
+            <label>Kategori</label>
+            <select asp-for="CategoryId" asp-items="@ViewBag.Categories" class="form-control">
+                <option value="">Lütfen Seçiniz</option>
+            </select>
+        </div>
+
+        <div class="form-group my-3">
+            <label>Ürün Açıklaması</label>
+            <textarea class="form-control" asp-for="Summary" rows="5" placeholder="ürün Özetini Yazın"></textarea>
+        </div>
+
+        <div class="form-group my-3">
+            <label>Resim Ekle</label>
+            <input name="file" type="file" class="form-control"/>
+        </div>
+
+        <div class="my-3">
+            <button type="submit" class="btn btn-primary">Ekle</button>
+        </div>
+    </form>
+
+    <div class="my-3">
+        <a asp-action="Index" class="btn btn-warning">Geri Dön</a>
+    </div>
+</div>

@@ -1,0 +1,282 @@
+﻿@model ProductDetailViewModel
+@{
+    ViewData["Title"] = "Ürün Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="container mt-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+        <li class="breadcrumb-item"><a href="/product">Ürünler</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.ProductDetail.Name</li>
+    </ol>
+</nav>
+
+<!-- Ana İçerik -->
+<div class="container pb-5">
+    <div class="row g-4">
+        <!-- Sol Taraf - Resim Galerisi -->
+        <div class="col-lg-5">
+            <div class="image-gallery">
+                <img src=@Model.ProductDetail.ImageUrl alt="@Model.ProductDetail.Name" class="main-image" id="mainImage">
+                <div class="gallery-thumbnails">
+                    <div class="gallery-thumb active" onclick="changeImage(this)">
+                        <img src=@Model.ProductDetail.ImageUrl alt="Resim 1">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeImage(this)">
+                        <img src=@Model.ProductDetail.ImageUrl alt="Resim 2">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeImage(this)">
+                        <img src=@Model.ProductDetail.ImageUrl alt="Resim 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf - Ürün Bilgileri -->
+        <div class="col-lg-7">
+            <!-- Ürün Başlığı -->
+            <h1 class="product-title">@Model.ProductDetail.Name</h1>
+
+            <!-- Rating -->
+            <div class="product-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-text">(128 yorum)</span>
+            </div>
+
+            <!-- Fiyat -->
+            <div class="price-section">
+                <div class="price-label">Fiyat</div>
+                <div>
+                    <span class="price-current">₺ @Model.ProductDetail.Price.ToString("N2")</span>
+                    <span class="price-original">₺ @(Model.ProductDetail.Price * 2m)</span>
+                    <span class="discount-badge">-50%</span>
+                </div>
+            </div>
+
+            <!-- Stok Durumu -->
+            <div class="stock-status">
+                <span class="stock-badge in-stock"></span>
+                <strong>Stokta Mevcut</strong>
+                <span class="text-muted">(42 adet)</span>
+            </div>
+
+            <!-- Kısa Açıklama -->
+            <p class="product-description" style="margin-top: 1.5rem;">
+                Yüksek kaliteli ve dayanıklı ürün. Tüm ihtiyaçlarınızı karşılamak için özel olarak tasarlanmıştır.
+                Profesyonel ve kişisel kullanım için ideal seçim.
+            </p>
+
+            <!-- Ürün Özellikleri -->
+            <div style="margin-top: 2rem;">
+                <h5 class="description-title">Özellikler</h5>
+                <ul class="features-list">
+                    <li>Yüksek kaliteli malzeme</li>
+                    <li>2 yıl garantili</li>
+                    <li>Ücretsiz kargo</li>
+                    <li>Kolay iade/değişim</li>
+                </ul>
+            </div>
+
+            <!-- Sepete Ekleme - Sticky -->
+            <div class="add-to-cart-section">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                    <input type="number" class="quantity-input" id="quantity" value="1" min="1">
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+
+                <form asp-page="/Card" id="@Model.ProductDetail.ProductId" method="post">
+                    <input type="hidden" name="productId" value="@Model.ProductDetail.ProductId">
+                    <input type="hidden" name="returnUrl"  value="@ViewContext.HttpContext.Request.PathAndQuery()">
+
+                    <button type="submit" class="btn-add-cart">
+                        <span>🛒</span>
+                        Sepete Ekle
+                    </button>
+                </form>
+
+                <button class="btn-wishlist">
+                    <span>♥</span>
+                    İstek Listesine Ekle
+                </button>
+
+                <!-- Ürün Paylaşım -->
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="#" style="color: var(--text-light); text-decoration: none; font-size: 1.2rem;">📘</a>
+                    <a href="#" style="color: var(--text-light); text-decoration: none; font-size: 1.2rem;">𝕏</a>
+                    <a href="#" style="color: var(--text-light); text-decoration: none; font-size: 1.2rem;">📧</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs - Ayrıntılar -->
+    <div class="mt-5">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
+                    Açıklama
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" data-bs-target="#specifications" type="button" role="tab">
+                    Teknik Özellikler
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                    Yorumlar
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Açıklama Tab -->
+            <div class="tab-pane fade show active" id="description" role="tabpanel">
+                <h5 class="mb-3">Ürün Açıklaması</h5>
+                <p>
+                    Bu ürün, en yüksek kalite standartlarına göre üretilmiştir. Kapsamlı araştırma ve geliştirme
+                    süreci sonucu müşterilerimizin ihtiyaçlarını tam olarak karşılayacak şekilde tasarlanmıştır.
+                </p>
+                <p>
+                    Ürün, profesyonel kullanıcılar ve günlük kullanıcılar tarafından tercih edilen bir seçimdir.
+                    Dayanıklılığı, kullanım kolaylığı ve estetik tasarımı ile öne çıkmaktadır.
+                </p>
+            </div>
+
+            <!-- Teknik Özellikler Tab -->
+            <div class="tab-pane fade" id="specifications" role="tabpanel">
+                <h5 class="mb-3">Teknik Özellikler</h5>
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td><strong>Ürün Kodu</strong></td>
+                            <td>PRD-@Model.ProductDetail.ProductId</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kategori</strong></td>
+                            <td>Elektronik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Renk</strong></td>
+                            <td>Siyah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ağırlık</strong></td>
+                            <td>2.5 kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Garant Süresi</strong></td>
+                            <td>2 Yıl</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Yorumlar Tab -->
+            <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <h5 class="mb-4">Müşteri Yorumları</h5>
+                @if (Model.ProductComments.Comments.Count()>0)
+                {
+                    @foreach (var item in ViewBag.FormattedComments)
+                    {
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid var(--border-color);">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <strong>@item.Customer</strong>
+                                    <div class="stars" style="font-size: 1rem;">★★★★★</div>
+                                </div>
+                                <small class="text-muted">@item.RelativeTime<!--2 gün önce--></small>
+                            </div>
+                            <p>@item.Content</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        <strong>Maalesef hiç yorum yapan Olmadı </strong>
+                        <p class="mb-0 mt-2">ilk yorumu siz Yapın</p>
+                    </div>
+                }
+
+
+                
+            </div>
+            
+        </div>
+        <!--Yorum Formu-->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        else if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="mb-3">
+            <form asp-controller="Comment" asp-action="AddComment" method="post">
+                <input type="hidden" name="productId" value="@Model.ProductDetail.ProductId" />
+                <div class="mb-3">
+                    <label>Yorum Sahibi:</label>
+                    <input class="form-control" name="customerName" placeholder="Adınızı Girin"  maxlength="100" required />
+                    <small class="text-muted">En Fazla 100 karakter</small>
+                </div>
+                <div class="mb-3">
+                    <label>Yorum:</label>
+                    <textarea class="form-control" name="commentText" rows="5" placeholder="Ürün Hakkınızdaki Düşüncelerinizi Paylaşın" maxlength="1000" required></textarea>
+                    <small class="text-muted">En fazla 1000 karakter</small>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <span>✉️</span> Yorumu Gönder
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!--Yorum Formu-->
+    </div>
+</div>
+
+<script>
+    function changeImage(element) {
+        document.querySelectorAll('.gallery-thumb').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+        document.getElementById('mainImage').src = element.querySelector('img').src;
+    }
+
+    function increaseQuantity() {
+        const input = document.getElementById('quantity');
+        input.value = parseInt(input.value) + 1;
+        updateQuantityInput();
+    }
+
+    function decreaseQuantity() {
+        const input = document.getElementById('quantity');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+        updateQuantityInput();
+    }
+
+    function updateQuantityInput() {
+        document.getElementById('quantityInput').value = document.getElementById('quantity').value;
+    }
+
+    // Quantity input değiştiğinde
+    document.getElementById('quantity').addEventListener('change', updateQuantityInput);
+</script>
+
+

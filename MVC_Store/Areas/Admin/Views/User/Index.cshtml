@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<IdentityUser>
+<div class="container">
+    <div class="my-3 d-flex justify-content-end">
+        <a asp-action="Create" class="btn btn-success">Kullanıcı Oluştur</a>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+        <th>Kullanıcılar</th>
+        </thead>
+        <tbody>
+            @foreach (IdentityUser user in Model)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>
+                        <div class="btn-group">
+                            <a class="text-decoration-none pe-2 me-2 border-end">Update</a>
+                            <a class="text-decoration-none pe-2 me-2 border-end">Reset Password</a>
+                            <a class="text-decoration-none">Sil</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

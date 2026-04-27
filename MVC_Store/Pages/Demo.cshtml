@@ -1,0 +1,13 @@
+﻿@page
+@model MVC_Store.Pages.DemoModel
+
+<div class="text-center my-5">
+    <label>Hoşgedin @Model.FullName</label>
+    <form method="post" asp-page="/Demo">
+        <div class="form-group">
+            <input type="text" class="form-control" name="Ad" placeholder="Lütfen Adınızı Girin" />
+            <input value="Giriş Yap" type="submit" class="btn btn-primary my-3" />
+        </div>
+    </form>
+</div>
+

@@ -1,0 +1,45 @@
+﻿@model Order
+@{
+    Layout = null;
+}
+
+@{
+    var total = Model.Lines.Sum(o => o.Product.Price * o.Quantites);
+}
+
+<div class="row shadow my-3">
+    <div class="col-md-3 border-1 border-dark p-3 bg-light shadow">
+        <h5 class="display-5 text-center">
+            <i class="fa-solid fa-user text-danger"></i>
+            <br />
+            @Model.Name
+        </h5>
+        <p>@Model.Line1</p>
+        <p>@Model.Line2</p>
+        <p>@Model.Line3</p>
+        <p>@Model.City</p>
+        <p class="rounded p-2">
+            <span class="bg-warning p-2">Shipped</span>
+            <span class="bg-primary p-2 me-2">@(@Model.Shipped ? "Gönderildi":"Beklemede")</span>
+        </p>
+    </div>
+    <div class="col-md-9">
+        <h6 class="display-6 mt-3 text-center">
+            Cart
+        </h6>
+        <ul class="list-group">
+            @foreach (CartLine cartLine in Model.Lines)
+            {
+                <li class="list-group-item d-flex justify-content-between brand">
+                    @cartLine.Product.Name
+                    <b>@cartLine.Product.Price*@cartLine.Quantites=
+                        @(@cartLine.Product.Price*@cartLine.Quantites)</b>
+                </li>
+            }
+            <li class="list-group-item d-flex justify-content-end text-danger">@total.ToString("C2")</li>
+            <li class="list-group-item d-flex justify-content-end">
+                <a class="btn btn-primary" asp-action="Complete" asp-route-id="@Model.OrderId">Gönder</a>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+﻿using Entites.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Services.Contracts
+{
+    public interface ICommentService
+    {
+        void AddComment(Comment comment);
+        IEnumerable<Comment> GetComments();
+        void DeleteComment(int id);
+    }
+}

@@ -1,0 +1,23 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<IdentityRole>
+<div class="container">
+    <div class="text-center">
+        <h6 class="display-4">Roller</h6>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+        <th>Roller</th>
+        </thead>
+        <tbody>
+            @foreach (IdentityRole role in Model)
+            {
+                <tr>
+                    <td>@role.Name</td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,45 @@
+﻿@model List<Category>
+
+<div class="container mt-3">
+    <h1 class="text-muted fs-2">Kategoriler</h1>
+    <hr />
+    <div class="d-flex justify-content-end my-3">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fa-solid fa-plus"></i>
+            Create
+        </a>
+    </div>
+    <table class="table table-striped">
+        <thead>
+        <th>Id</th>
+        <th>Ad</th>
+        <th></th>
+        </thead>
+        <tbody>
+            @foreach (Category item in Model)
+            {
+                <tr>
+                    <td>@item.CategoryId</td>
+                    <td>@item.Name</td>
+                    <td>
+                        <div class="btn-group">
+                            <a class="btn btn-outline-warning" asp-action="Update" asp-route-id="@item.CategoryId">
+                                <i class="fa-solid fa-pen"></i>
+                                Güncelle
+                            </a>
+                            <a class="btn btn-outline-secondary" asp-action="Search">
+                                <i class="fa-solid fa-search"></i>
+                                Ara
+                            </a>
+                            <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@item.CategoryId">
+                                <i class="fa-regular fa-trash-can"></i>
+                                Sil
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

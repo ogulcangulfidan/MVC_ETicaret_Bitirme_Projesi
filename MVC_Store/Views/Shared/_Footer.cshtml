@@ -1,0 +1,25 @@
+﻿@{
+    Layout = null;
+}
+<footer class="footer mt-auto py-3 bg-white border-top">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-4 d-flex justify-content-center justify-content-md-start gap-3">
+                <a href="#" class="text-dark"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+                <a href="https://wa.me/..." class="text-success"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <div class="col-md-4 text-center small border-start border-end d-none d-md-block">
+                <span class="text-muted me-2">Göz Atın:</span>
+               @await Component.InvokeAsync("FooterProduct")
+            </div>
+
+            <div class="col-md-4 text-center text-md-end">
+                <span class="text-muted small">© 2026 E-Ticaret</span>
+            </div>
+
+        </div>
+    </div>
+</footer>

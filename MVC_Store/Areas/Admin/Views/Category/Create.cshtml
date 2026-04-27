@@ -1,0 +1,21 @@
+﻿@using Entites.DTO
+@model CategoryDtoForInsertion
+
+<div class="container">
+    <div class="display-6 my-3">Kategori Ekle</div>
+    <hr />
+    <form asp-action="Create" method="post">
+        <div class="form-group my-3">
+            <label asp-for="Name"></label>
+            <input type="text" class="form-control" asp-for="Name" />
+        </div>
+
+        <div class="my-3">
+            <button type="submit" class="btn btn-primary">Ekle</button>
+        </div>
+    </form>
+
+    <div class="my-3">
+        <a asp-action="Index" class="btn btn-warning">Geri Dön</a>
+    </div>
+</div>

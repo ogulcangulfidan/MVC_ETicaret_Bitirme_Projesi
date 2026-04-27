@@ -1,0 +1,18 @@
+﻿@model IEnumerable<Entites.Models.Category>
+
+<div class="card">
+    <ul class="list-group list-group-flush">
+        @foreach (var item in Model)
+        {
+           
+             <li class="list-group-item">
+                  <a class="text-decoration-none text-dark" asp-action="Index" asp-route-CategoryId="@item.CategoryId">
+                 @item.Name (@await Component.InvokeAsync("GetProductByCategory",item.CategoryId))<!--Her Kategoride Kaç ürün var bunu Listeleldik.-->
+                </a>
+            </li>
+            
+           
+        }
+        
+    </ul>
+</div>

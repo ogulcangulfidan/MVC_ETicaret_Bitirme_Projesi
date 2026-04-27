@@ -1,0 +1,52 @@
+﻿@page "/cart"
+@model CardModel
+
+Card (@Model.Cart.Lines.Count())
+
+<div class="container">
+    <div class="text-center display-6">
+        Card
+    </div>
+    <table class="table table-hover">
+        <thead>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtutal</th>
+            <th></th>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Cart?.Lines ?? Enumerable.Empty<CartLine>())
+            {
+                <tr>
+                    <td>@item.Product.Name</td>
+                    <td>@item.Quantites</td>
+                    <td>@item.Product.Price</td>
+                    <td>@(@item.Product.Price*@item.Quantites)</td>
+                    <td>
+                        <form method="post" asp-page-handler="Remove">
+                            <input type="hidden" name="id" value="@item.Product.ProductId"/>
+                            <input type="hidden"  name="ReturnUrl" value="@Model.ReturnUrl"/>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa-solid fa-calendar-minus"></i>
+                                Sil</button>
+                        </form>
+                    </td>
+                </tr>
+              
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-right"> </td>
+                <td class="text-right text-danger">@Model.Cart?.GetTotalPrice()</td>
+            </tr>
+        </tfoot>
+    </table>
+    <div class="text-center my-3">
+        <div class="btn-group">
+            <a class="btn btn-primary" href="@Model?.ReturnUrl">AlışVerişe Dön</a>
+            <a class="btn btn-primary mx-2" asp-action="Checkout" asp-controller="Order">Checkout</a>
+        </div>
+    </div>
+</div>

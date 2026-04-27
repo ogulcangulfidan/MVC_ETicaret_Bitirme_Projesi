@@ -1,0 +1,12 @@
+﻿.contact-section .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .contact-section .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important;
+    }
+
+.icon-box i {
+    line-height: inherit;
+}

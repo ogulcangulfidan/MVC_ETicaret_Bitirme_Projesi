@@ -1,0 +1,56 @@
+﻿@using Entites.DTO
+@using Microsoft.AspNetCore.Identity
+@model UserDtoForCreation
+
+<div class="text-center my-5">
+    <div class="display-4">Kullanıcı Oluştur</div>
+</div>
+<div class="container">
+    <form asp-action="Create" method="post">
+
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group my-3">
+                    <label>Ad</label>
+                    <input class="form-control" asp-for="UserName" />
+                </div>
+
+                <div class="form-group my-3">
+                    <label>Email</label>
+                    <input class="form-control" asp-for="Email" />
+                </div>
+
+                <div class="form-group my-3">
+                    <label>Telefon</label>
+                    <input class="form-control" asp-for="PhoneNumber" />
+                </div>
+
+                <div class="form-group my-3">
+                    <label>Şifre</label>
+                    <input class="form-control" asp-for="Password" />
+                </div>
+
+                <div class=" my-3">
+                    <div class="btn-group d-flex justify-content-end">
+                        <a class="btn btn-outline-primary" asp-action="Index">Geri Dön</a>
+                        <input type="submit" class="btn btn-primary" value="Oluştur" />
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="lead p-2 mt-2">
+                    <p>Roles</p>
+                    @foreach (string item in Model.Roles)
+                    {
+                        <div class="form-check my-2">
+                            <input type="checkbox" name="Roles" value="@item" class="form-check-input" />
+                            <label class="form-check-label">@item</label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

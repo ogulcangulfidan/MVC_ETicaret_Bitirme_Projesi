@@ -1,0 +1,58 @@
+﻿@* <div class="my-3">
+    <h6 class="lead">
+        <i class="fa-solid fa-filter"></i>
+        Filter
+    </h6>
+</div>
+
+<div class="my-2">
+    <form method="get" asp-action="Index" asp-controller="Product">
+        <input type="hidden" name="categoryId" value="@(Context.Request.Query["categoryId"])"/>
+        <input class="form-control" name="SearchTerm" placeholder="Aramak istediğiniz ürünü girin"/>
+        <input class="form-control" type="number" name="MinPrice" placeholder="Min"/>
+        <input class="form-control" type="number" name="MaxPrice" placeholder="Max"/>
+        <input type="submit" class="btn btn-primary my-2"/>
+    </form>
+</div> *@
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h6 class="mb-0 fw-bold">
+            <i class="fa-solid fa-filter text-primary me-2"></i>Filtreleme
+        </h6>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Index" asp-controller="Product" class="row g-3">
+            <input type="hidden" name="categoryId" value="@(Context.Request.Query["categoryId"])" />
+
+            <div class="col-12">
+                <label class="form-label small fw-bold">Ürün Adı</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input class="form-control border-start-0 ps-0" name="SearchTerm"
+                           placeholder="Örn: Akıllı Telefon" value="@(Context.Request.Query["SearchTerm"])" />
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label small fw-bold">Fiyat Aralığı (TL)</label>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number" class="form-control form-control-sm" name="MinPrice"
+                           placeholder="Min" value="@(Context.Request.Query["MinPrice"])" />
+                    <span class="text-muted">-</span>
+                    <input type="number" class="form-control form-control-sm" name="MaxPrice"
+                           placeholder="Max" value="@(Context.Request.Query["MaxPrice"])" />
+                </div>
+            </div>
+
+            <div class="col-12 d-grid gap-2 pt-2">
+                <button type="submit" class="btn btn-primary btn-sm">
+                    Sonuçları Göster
+                </button>
+                <a asp-action="Index" asp-controller="Product" class="btn btn-outline-secondary btn-sm">
+                    Temizle
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
